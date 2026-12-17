@@ -9,9 +9,9 @@ const MODULES = {
     subtitle: "Revisa los últimos ingresos y escucha el reporte completo del asistente.",
   },
   search: {
-    eyebrow: "CONSULTA",
-    title: "Buscador avanzado",
-    subtitle: "Filtra por cliente, ticket, estatus, operador o fecha.",
+    eyebrow: "CONSULTA LOCAL",
+    title: "Buscador de pedidos",
+    subtitle: "Busca por ticket, cliente, operador, estatus o fecha.",
   },
   cutters: {
     eyebrow: "PRODUCCIÓN",
@@ -27,9 +27,15 @@ const MODULES = {
 
 const CHART_COLORS = ["#3f7f63", "#b78336", "#8f3630", "#557aa4", "#80629d", "#4f9698", "#bc6d45", "#728048"];
 const DATA_REFRESH_INTERVAL = 75000;
-const DATA_URL = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
-  ? "data/produccion.json"
-  : "https://api.github.com/repos/CristianAGR3/PRODUDASH1/contents/data/produccion.json?ref=main";
+const REQUESTED_DATA_MODE = new URLSearchParams(location.search).get("datos");
+const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(location.hostname);
+const DATA_MODE = REQUESTED_DATA_MODE || (LOCAL_HOST ? "bd" : "github");
+const SEARCH_ONLY = true;
+const DATA_URL = DATA_MODE === "bd"
+  ? "data/resguardo_orders.json"
+  : DATA_MODE === "local"
+    ? "data/produccion.json"
+    : "https://api.github.com/repos/CristianAGR3/PRODUDASH1/contents/data/produccion.json?ref=main";
 
 const state = {
   dataset: { meta: {}, orders: [] },
@@ -92,6 +98,12 @@ function showMessage(tone, message) {
   node.hidden = false;
 }
 
+if (DATA_MODE === "bd") {
+  $("#refreshBtn").hidden = true;
+  $("#syncDbBtn").hidden = false;
+  $("#refreshMessage").innerHTML = "<span aria-hidden=\"true\"></span>Sincroniza la copia local de pedidos desde Resguardo de Pedidos.";
+}
+
 function applyTheme(theme) {
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -149,7 +161,8 @@ function filteredOrders() {
   const query = normalize(state.query.trim());
   return state.dataset.orders.filter((order) => {
     const date = orderDate(order);
-    const searchable = `${order.ticket || order.id} ${order.client} ${order.operator || order.cutter} ${order.receiver || ""} ${order.driver || ""}`;
+    const materialText = (order.materials || []).map((item) => `${item.code || ""} ${item.description || ""}`).join(" ");
+    const searchable = `${order.ticket || order.id} ${order.exit_number || ""} ${order.client} ${order.operator || order.cutter} ${order.receiver || ""} ${order.driver || ""} ${materialText}`;
     return (!query || normalize(searchable).includes(query))
       && (state.movement === "Todos" || movementValue(order) === state.movement)
       && (state.cutter === "Todos" || normalize(order.cutter) === normalize(state.cutter))
@@ -164,8 +177,8 @@ function metrics(orders) { return orderModel.metrics(orders); }
 function renderHeader() {
   const meta = state.dataset.meta;
   $("#updatedAt").textContent = formatTimestamp(meta.generatedAt);
-  $("#sourceName").textContent = "SQLite · GitHub";
-  $("#footerMeta").textContent = `PRODU Control · ${meta.totalOrders || 0} pedidos · revisión ${meta.revision || 0}`;
+  $("#sourceName").textContent = DATA_MODE === "bd" ? "SQLite · Resguardo local" : "SQLite · GitHub";
+  $("#footerMeta").textContent = `${DATA_MODE === "bd" ? "Resguardo local" : "PRODU Control"} · ${meta.totalOrders || 0} pedidos · revisión ${meta.revision || 0}`;
 }
 
 function renderFilterOptions() {
@@ -596,9 +609,9 @@ function findTonyOrder(command) {
   const orders = orderedOrders();
   const number = command.match(/\b\d{3,}\b/)?.[0];
   if (number) {
-    const exact = orders.find((order) => String(order.id) === number);
+    const exact = orders.find((order) => String(order.ticket || order.id) === number || String(order.id) === number);
     if (exact) return { order: exact, matches: 1, query: number };
-    const partial = orders.filter((order) => String(order.id).includes(number));
+    const partial = orders.filter((order) => String(order.ticket || order.id).includes(number) || String(order.id).includes(number));
     if (partial.length) return { order: partial[0], matches: partial.length, query: number };
   }
 
@@ -1032,6 +1045,7 @@ function resetFilters() {
 }
 
 function setModule(name, { updateUrl = true, focusPanel = false } = {}) {
+  if (SEARCH_ONLY) name = "search";
   if (!MODULES[name]) name = "orders";
   state.activeModule = name;
   const copy = MODULES[name];
@@ -1072,13 +1086,17 @@ function updateConnectionStatus() {
 
 async function loadData({ quiet = false } = {}) {
   if (dataRefreshInFlight) return dataRefreshInFlight;
-  const button = $("#refreshBtn");
+  const button = DATA_MODE === "bd" ? $("#syncDbBtn") : $("#refreshBtn");
+  const snapshotKey = DATA_MODE === "bd" ? "resguardo-snapshot-v4" : "produ-snapshot-v4";
   if (!quiet) {
     button.disabled = true;
-    $("#refreshBtnText").textContent = "Actualizando…";
+    if (DATA_MODE === "bd") $("#syncDbBtnText").textContent = "Sincronizando…";
+    else $("#refreshBtnText").textContent = "Actualizando…";
   }
   setAssistantThinking(true);
-  if (!quiet) showMessage("working", "Leyendo la versión más reciente del JSON publicado…");
+  if (!quiet) showMessage("working", DATA_MODE === "bd"
+    ? "Leyendo la copia sincronizada de la base local…"
+    : "Leyendo la versión más reciente del JSON publicado…");
 
   dataRefreshInFlight = (async () => {
     try {
@@ -1093,9 +1111,9 @@ async function loadData({ quiet = false } = {}) {
         if (!response.ok) throw new Error(`No se pudo leer el JSON (${response.status}).`);
         dataset = await response.json();
         if (dataset.meta?.schemaVersion !== 4 || !Array.isArray(dataset.orders)) throw new Error("La publicación no tiene el formato SQLite esperado.");
-        try { localStorage.setItem("produ-snapshot-v4", JSON.stringify(dataset)); } catch (_) { /* Cache opcional. */ }
+        try { localStorage.setItem(snapshotKey, JSON.stringify(dataset)); } catch (_) { /* Cache opcional. */ }
       } catch (error) {
-        try { dataset = JSON.parse(localStorage.getItem("produ-snapshot-v4") || "null"); } catch (_) { dataset = null; }
+        try { dataset = JSON.parse(localStorage.getItem(snapshotKey) || "null"); } catch (_) { dataset = null; }
         if (!dataset || dataset.meta?.schemaVersion !== 4 || !Array.isArray(dataset.orders)) throw error;
         offline = true;
       }
@@ -1115,16 +1133,19 @@ async function loadData({ quiet = false } = {}) {
         showMessage("working", `No se pudo actualizar. Mostrando la copia guardada del ${formatTimestamp(dataset.meta.generatedAt)}.`);
       } else if (!quiet || changed) {
         showMessage("success", changed
-          ? `Datos sincronizados: ${dataset.orders.length} pedidos disponibles.`
-          : `Ya cuentas con la versión más reciente: ${dataset.orders.length} pedidos.`);
+          ? `${DATA_MODE === "bd" ? "Base sincronizada" : "Datos sincronizados"}: ${dataset.orders.length} pedidos disponibles.`
+          : `${DATA_MODE === "bd" ? "La copia de la base ya está actualizada" : "Ya cuentas con la versión más reciente"}: ${dataset.orders.length} pedidos.`);
       }
     } catch (error) {
-      if (!quiet) showMessage("error", `${error.message} Si estás sin conexión, vuelve a intentarlo cuando recuperes Internet.`);
+      if (!quiet) showMessage("error", DATA_MODE === "bd"
+        ? `No pude leer la sincronización local. Abre Resguardo de Pedidos, pulsa “Sincronizar BD” y vuelve a intentar. (${error.message})`
+        : `${error.message} Si estás sin conexión, vuelve a intentarlo cuando recuperes Internet.`);
     } finally {
       setAssistantThinking(false);
       if (!quiet) {
         button.disabled = false;
-        $("#refreshBtnText").textContent = "Actualizar datos";
+        if (DATA_MODE === "bd") $("#syncDbBtnText").textContent = "Sincronizar BD local";
+        else $("#refreshBtnText").textContent = "Actualizar datos";
       }
       dataRefreshInFlight = null;
     }
@@ -1149,7 +1170,11 @@ function checkForAppUpdate() {
 }
 
 async function installApp() {
-  if (!deferredInstallPrompt) return;
+  if (!deferredInstallPrompt) {
+    const dialog = $("#installDialog");
+    if (dialog && !dialog.open) dialog.showModal();
+    return;
+  }
   deferredInstallPrompt.prompt();
   const choice = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
@@ -1174,9 +1199,13 @@ $("#productionFilter").addEventListener("change", (event) => { state.production 
 $("#dateFromFilter").addEventListener("change", (event) => { state.dateFrom = event.target.value; renderSearchModule(); });
 $("#dateToFilter").addEventListener("change", (event) => { state.dateTo = event.target.value; renderSearchModule(); });
 $("#refreshBtn").addEventListener("click", () => loadData());
+$("#syncDbBtn").addEventListener("click", () => loadData());
 $("#themeBtn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 $("#resetBtn").addEventListener("click", resetFilters);
 $("#installBtn").addEventListener("click", installApp);
+$("#installDialog").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+});
 
 $$('.module-nav [data-module]').forEach((button) => button.addEventListener("click", () => setModule(button.dataset.module, { focusPanel: true })));
 

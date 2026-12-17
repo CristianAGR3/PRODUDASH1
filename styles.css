@@ -1036,6 +1036,29 @@ html[data-theme="dark"] footer { color:#88594b; }
 }
 .install-button:hover { transform: translateY(-1px); box-shadow: 0 11px 22px rgba(69, 39, 28, .22); }
 .install-button span:first-child { font-size: 17px; }
+.install-dialog {
+  width: min(560px, calc(100vw - 28px));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 28px 90px rgba(0,0,0,.35);
+}
+.install-dialog::backdrop { background: rgba(8, 10, 14, .66); backdrop-filter: blur(3px); }
+.install-dialog-card { position: relative; padding: 30px; }
+.install-dialog-card h2 { margin: 0 0 8px; font-size: 25px; }
+.install-dialog-card > p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
+.install-dialog-card .eyebrow { color: var(--violet); font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+.install-dialog-close { position: absolute; top: 15px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--canvas); color: var(--ink); font-size: 23px; }
+.install-steps { display: grid; gap: 10px; margin: 20px 0; }
+.install-steps article { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
+.install-steps strong { font-size: 13px; }
+.install-steps p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.install-dialog-card .install-dialog-note { padding: 11px 13px; border-left: 3px solid var(--violet); background: var(--violet-soft); font-size: 11px; }
+.install-dialog-ok { min-height: 42px; padding: 0 19px; border: 0; border-radius: 10px; background: var(--violet); color: #fff; font-weight: 750; }
+@media (max-width: 520px) { .install-dialog-card { padding: 24px 18px 18px; } }
 
 .results-badge {
   padding: 7px 10px;
@@ -2321,3 +2344,18 @@ html[data-theme="dark"] .chart-stage-grid .stage-delivered { background:#9c83d8 
 .legend-swatch.shipment { background: #80629d; }
 [hidden] { display: none !important; }
 @media (max-width: 620px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chart-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Search-only mode for the local Resguardo dashboard. */
+body.search-only #themeBtn,
+body.search-only #tonyOrbit,
+body.search-only .advanced-status-grid {
+  display: none !important;
+}
+body.search-only .module-section:not([data-module-panel="search"]) {
+  display: none !important;
+}
+body.search-only .module-nav {
+  grid-template-columns: 1fr;
+}
+body.search-only #module-search {
+  display: block;
+}

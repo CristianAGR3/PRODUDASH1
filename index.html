@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="Dashboard operativo de producción para consultar pedidos, búsquedas y operadores.">
+    <meta name="description" content="Buscador local de pedidos de Resguardo.">
     <meta name="theme-color" content="#09080d">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,33 +15,24 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/CristianAGR3/PRODUDASH1/main/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/CristianAGR3/PRODUDASH1/main/og.png">
-    <title>Dashboard Producción</title>
+    <title>Buscador de pedidos</title>
     <link rel="icon" type="image/png" href="icon-192.png?v=terror-logo">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon-192.png">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem("produ-theme")||"light"}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=dark-fire-cleanup-20261009">
+    <link rel="stylesheet" href="styles.css?v=search-only-20261217">
   </head>
-  <body>
+  <body class="search-only">
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span><strong>PRODU</strong><small>Control operativo</small></span>
+          <span><strong>RESGUARDO</strong><small>Buscador de pedidos</small></span>
         </div>
 
         <nav class="module-nav" aria-label="Módulos del dashboard" role="tablist" aria-orientation="vertical">
-          <button id="nav-orders" class="nav-item active" type="button" role="tab" aria-selected="true" aria-controls="module-orders" data-module="orders">
-            <span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Pedidos</span>
-          </button>
-          <button id="nav-search" class="nav-item" type="button" role="tab" aria-selected="false" aria-controls="module-search" data-module="search">
+          <button id="nav-search" class="nav-item active" type="button" role="tab" aria-selected="true" aria-controls="module-search" data-module="search">
             <span class="nav-icon" aria-hidden="true">⌕</span><span class="nav-label">Buscador</span>
-          </button>
-          <button id="nav-cutters" class="nav-item" type="button" role="tab" aria-selected="false" aria-controls="module-cutters" data-module="cutters">
-            <span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Operadores</span>
-          </button>
-          <button id="nav-charts" class="nav-item" type="button" role="tab" aria-selected="false" aria-controls="module-charts" data-module="charts">
-            <span class="nav-icon" aria-hidden="true">◔</span><span class="nav-label">Gráficas</span>
           </button>
         </nav>
 
@@ -54,12 +45,12 @@
       <main>
         <header class="topbar">
           <div class="module-heading">
-            <p id="moduleEyebrow" class="eyebrow">ACTIVIDAD</p>
-            <h1 id="moduleTitle">Pedidos y notificaciones</h1>
-            <p id="moduleSubtitle" class="subtitle">Revisa los últimos ingresos y escucha el reporte completo del asistente.</p>
+            <p id="moduleEyebrow" class="eyebrow">CONSULTA LOCAL</p>
+            <h1 id="moduleTitle">Buscador de pedidos</h1>
+            <p id="moduleSubtitle" class="subtitle">Busca por ticket, cliente, operador, estatus o fecha.</p>
           </div>
           <div class="header-actions">
-            <button id="installBtn" class="install-button" type="button" hidden>
+            <button id="installBtn" class="install-button" type="button">
               <span aria-hidden="true">⇩</span><span>Instalar app</span>
             </button>
             <button id="themeBtn" class="theme-button" type="button" aria-pressed="false" title="Cambiar modo claro u oscuro">
@@ -67,6 +58,9 @@
             </button>
             <button id="refreshBtn" class="publish-button" type="button">
               <span class="publish-icon" aria-hidden="true">↻</span><span id="refreshBtnText">Actualizar datos</span>
+            </button>
+            <button id="syncDbBtn" class="publish-button" type="button" hidden>
+              <span class="publish-icon" aria-hidden="true">⇄</span><span id="syncDbBtnText">Sincronizar BD local</span>
             </button>
             <div class="snapshot">
               <span class="live-dot" aria-hidden="true"></span>
@@ -79,7 +73,7 @@
           <span aria-hidden="true"></span>Cargando el JSON publicado…
         </div>
 
-        <section id="module-orders" class="module-section active" role="tabpanel" aria-labelledby="nav-orders" data-module-panel="orders">
+        <section id="module-orders" class="module-section" role="tabpanel" aria-labelledby="nav-orders" data-module-panel="orders" hidden>
           <section class="kpi-grid" aria-label="Indicadores principales">
             <article class="kpi-card blue"><div class="kpi-head"><span>Pedidos registrados</span><b aria-hidden="true">◇</b></div><strong id="kpiTotal" class="kpi-value">00</strong><small>registrados en SQLite</small></article>
             <article class="kpi-card mint"><div class="kpi-head"><span>En proceso</span><b aria-hidden="true">↙</b></div><strong id="kpiPickup" class="kpi-value">00</strong><small id="kpiPickupNote">0% del movimiento</small></article>
@@ -172,14 +166,14 @@
           </section>
         </section>
 
-        <section id="module-search" class="module-section" role="tabpanel" aria-labelledby="nav-search" data-module-panel="search" hidden>
+        <section id="module-search" class="module-section active" role="tabpanel" aria-labelledby="nav-search" data-module-panel="search">
           <section class="panel advanced-search-panel">
             <div class="advanced-search-heading">
               <div><p class="eyebrow">CONSULTA OPERATIVA</p><h2>Búsqueda avanzada</h2><p>Consulta los cuatro estatus y localiza cualquier pedido.</p></div>
               <button id="resetBtn" class="reset-button" type="button">Limpiar búsqueda</button>
             </div>
             <div class="filters advanced-filters" aria-label="Búsqueda avanzada de pedidos">
-              <label class="search-box advanced-text-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Pedido, cliente, operador, recibió o chofer…" aria-label="Buscar pedido, cliente, operador, recibió o chofer"></label>
+              <label class="search-box advanced-text-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Ticket, #salida, cliente, operador o material…" aria-label="Buscar ticket, salida, cliente, operador o material"></label>
               <label class="filter-field" hidden><span>Tipo</span><select id="movementFilter"><option value="Todos">Todos</option><option value="Producción">Producción</option></select></label>
               <label class="filter-field"><span>Estado</span><select id="productionFilter"><option value="Todos">Todos los estados</option><option value="EN PROCESO">En proceso</option><option value="EN RESGUARDO">En resguardo</option><option value="TERMINADO">Terminado</option><option value="ENTREGADO A CLIENTE">Entregado a cliente</option></select></label>
               <label class="filter-field"><span>Operador</span><select id="cutterFilter"><option value="Todos">Todos los operadores</option></select></label>
@@ -262,12 +256,27 @@
         </section>
 
         <footer>
-          <span>Dashboard de producción · PWA</span>
+          <span>Buscador de pedidos</span>
           <span id="connectionStatus" class="connection-status">Comprobando conexión…</span>
           <span id="footerMeta">Datos publicados desde SQLite</span>
         </footer>
       </main>
     </div>
+    <dialog id="installDialog" class="install-dialog" aria-labelledby="installDialogTitle">
+      <form method="dialog" class="install-dialog-card">
+        <button class="install-dialog-close" type="submit" aria-label="Cerrar">×</button>
+        <p class="eyebrow">PRODU EN TUS DISPOSITIVOS</p>
+        <h2 id="installDialogTitle">Instalar PRODU</h2>
+        <p id="installDialogIntro">Agrega el dashboard a tu pantalla de inicio o escritorio para abrirlo como una aplicación.</p>
+        <div class="install-steps">
+          <article><strong>Android</strong><p>Abre esta página en Chrome, toca ⋮ y elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</p></article>
+          <article><strong>iPhone o iPad</strong><p>Abre esta página en Safari, toca <b>Compartir</b> y elige <b>Agregar a pantalla de inicio</b>.</p></article>
+          <article><strong>PC o Mac</strong><p>Abre esta página desde su dirección web en Chrome o Edge y elige <b>Instalar app</b>. En Windows, si abriste el archivo index.html desde una carpeta, ciérralo y ejecuta <b>Iniciar PRODU Dashboard.bat</b> para abrir la versión instalable.</p></article>
+        </div>
+        <p class="install-dialog-note">La instalación requiere conexión a Internet para abrir el dashboard por primera vez. Después, la interfaz puede abrirse sin conexión; para actualizar pedidos sí necesitas Internet.</p>
+        <button class="install-dialog-ok" type="submit">Entendido</button>
+      </form>
+    </dialog>
     <!-- Tony acompaña la aplicación completa: se puede mover y abrir desde cualquier módulo. -->
     <aside id="tonyOrbit" class="tony-orbit" data-mood="idle" aria-label="Tony, asistente de producción">
       <p id="tonyNudge" class="tony-nudge" role="status" aria-live="polite" hidden></p>
@@ -309,7 +318,7 @@
       </section>
     </aside>
     <script src="orders-model.js?v=db-fields-20261008-api"></script>
-    <script src="app.js?v=db-fields-20261008-api"></script>
+    <script src="app.js?v=resguardo-local-sync-20261217"></script>
   </body>
 </html>
 
