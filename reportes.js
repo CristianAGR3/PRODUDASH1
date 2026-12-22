@@ -66,7 +66,7 @@
     const totals = summarize(orders), groups = grouped(orders);
     currentReport = { start, end, totals, groups, valid };
     byId("reportRange").textContent = valid ? `${displayDate(start)} al ${displayDate(end)} · ${totals.total} pedidos registrados` : "Selecciona un rango de fechas válido.";
-    byId("reportDownload").disabled = !valid;
+    byId("reportDownload").disabled = !valid; byId("reportPdf").disabled = !valid;
     byId("reportSummary").innerHTML = [["Total", totals.total], ["Pendientes", totals.pending], ["Terminados", totals.finished], ["Entregados", totals.delivered]].map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join("");
     const percent = value => totals.total ? Math.round(100 * value / totals.total) : 0;
     const shipping = totals.total ? 100 * totals.shipping / totals.total : 0;
@@ -85,6 +85,11 @@
   }
   [period, anchor, from, to].forEach(input => input.addEventListener("change", renderReport));
   byId("reportDownload").addEventListener("click", download);
+  byId("reportPdf").addEventListener("click", () => {
+    if (!currentReport?.valid) return;
+    try { window.createReportPdf(currentReport); }
+    catch (error) { showMessage("error", "No se pudo generar el PDF. Recarga el Dashboard e intenta de nuevo."); }
+  });
   document.addEventListener("dashboard:render", () => { renderBars(); renderReport(); });
   renderBars(); renderReport();
 })();

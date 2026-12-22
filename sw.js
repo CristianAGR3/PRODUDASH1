@@ -1,11 +1,13 @@
-const CACHE_NAME = "resguardo-pwa-20261222-reports";
-const CACHE_PREFIX = "produ-pwa-";
+const CACHE_NAME = "resguardo-pwa-20261222-pdf";
+const CACHE_PREFIX = "resguardo-pwa-";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./reportes.js",
+  "./reporte-pdf.js",
+  "./vendor/jspdf.umd.min.js",
   "./orders-model.js",
   "./manifest.webmanifest",
   "./favicon.svg",
