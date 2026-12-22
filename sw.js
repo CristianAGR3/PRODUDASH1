@@ -1,10 +1,11 @@
-const CACHE_NAME = "produ-pwa-20261217-v25-search-only";
+const CACHE_NAME = "resguardo-pwa-20261222-reports";
 const CACHE_PREFIX = "produ-pwa-";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./reportes.js",
   "./orders-model.js",
   "./manifest.webmanifest",
   "./favicon.svg",
@@ -46,6 +47,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/api/pedidos")) {
+    event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request, "./index.html"));

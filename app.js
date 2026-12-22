@@ -23,6 +23,11 @@ const MODULES = {
     title: "Gráficas de operadores",
     subtitle: "Distribución de pedidos y estado operativo por responsable.",
   },
+  reports: {
+    eyebrow: "REPORTES",
+    title: "Reportes generales",
+    subtitle: "Consulta pedidos por fecha, modalidad de entrega y operador.",
+  },
 };
 
 const CHART_COLORS = ["#3f7f63", "#b78336", "#8f3630", "#557aa4", "#80629d", "#4f9698", "#bc6d45", "#728048"];
@@ -30,9 +35,9 @@ const DATA_REFRESH_INTERVAL = 75000;
 const REQUESTED_DATA_MODE = new URLSearchParams(location.search).get("datos");
 const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(location.hostname);
 const DATA_MODE = REQUESTED_DATA_MODE || (LOCAL_HOST ? "bd" : "github");
-const SEARCH_ONLY = true;
+const SEARCH_ONLY = false;
 const DATA_URL = DATA_MODE === "bd"
-  ? "data/resguardo_orders.json"
+  ? "api/pedidos"
   : DATA_MODE === "local"
     ? "data/produccion.json"
     : "https://api.github.com/repos/CristianAGR3/PRODUDASH1/contents/data/produccion.json?ref=main";
@@ -101,7 +106,7 @@ function showMessage(tone, message) {
 if (DATA_MODE === "bd") {
   $("#refreshBtn").hidden = true;
   $("#syncDbBtn").hidden = false;
-  $("#refreshMessage").innerHTML = "<span aria-hidden=\"true\"></span>Sincroniza la copia local de pedidos desde Resguardo de Pedidos.";
+  $("#refreshMessage").innerHTML = "<span aria-hidden=\"true\"></span>Consulta directamente la base local de Resguardo de Pedidos.";
 }
 
 function applyTheme(theme) {
@@ -1022,6 +1027,7 @@ function renderAll() {
   renderSearchModule();
   renderCutterModule();
   renderChartsModule();
+  document.dispatchEvent(new CustomEvent("dashboard:render"));
 }
 
 function syncControls() {
@@ -1045,8 +1051,8 @@ function resetFilters() {
 }
 
 function setModule(name, { updateUrl = true, focusPanel = false } = {}) {
-  if (SEARCH_ONLY) name = "search";
-  if (!MODULES[name]) name = "orders";
+  if (name === "cutters") name = "charts";
+  if (SEARCH_ONLY || !["search", "charts", "reports"].includes(name)) name = "search";
   state.activeModule = name;
   const copy = MODULES[name];
   $("#moduleEyebrow").textContent = copy.eyebrow;
@@ -1078,9 +1084,9 @@ function setModule(name, { updateUrl = true, focusPanel = false } = {}) {
 }
 
 function updateConnectionStatus() {
-  const online = navigator.onLine;
+  const online = DATA_MODE === "bd" || navigator.onLine;
   const node = $("#connectionStatus");
-  node.textContent = online ? "En línea" : "Sin conexión · mostrando datos guardados";
+  node.textContent = DATA_MODE === "bd" ? "Base local" : online ? "En línea" : "Sin conexión · mostrando datos guardados";
   node.classList.toggle("offline", !online);
 }
 
@@ -1095,7 +1101,7 @@ async function loadData({ quiet = false } = {}) {
   }
   setAssistantThinking(true);
   if (!quiet) showMessage("working", DATA_MODE === "bd"
-    ? "Leyendo la copia sincronizada de la base local…"
+    ? "Leyendo la base local…"
     : "Leyendo la versión más reciente del JSON publicado…");
 
   dataRefreshInFlight = (async () => {
@@ -1119,8 +1125,8 @@ async function loadData({ quiet = false } = {}) {
       }
       if (!dataset.meta || !Array.isArray(dataset.orders)) throw new Error("El JSON no tiene el formato esperado.");
 
-      const currentVersion = `${state.dataset.meta?.generatedAt || ""}|${state.dataset.meta?.sourceModifiedAt || ""}|${state.dataset.orders.length}`;
-      const nextVersion = `${dataset.meta.generatedAt || ""}|${dataset.meta.sourceModifiedAt || ""}|${dataset.orders.length}`;
+      const currentVersion = `${state.dataset.meta?.generatedAt || ""}|${state.dataset.meta?.sourceModifiedAt || ""}|${state.dataset.meta?.revision || ""}|${state.dataset.orders.length}`;
+      const nextVersion = `${dataset.meta.generatedAt || ""}|${dataset.meta.sourceModifiedAt || ""}|${dataset.meta.revision || ""}|${dataset.orders.length}`;
       const changed = currentVersion !== nextVersion;
       if (changed) {
         const previousOrders = state.dataset.orders;
@@ -1137,8 +1143,8 @@ async function loadData({ quiet = false } = {}) {
           : `${DATA_MODE === "bd" ? "La copia de la base ya está actualizada" : "Ya cuentas con la versión más reciente"}: ${dataset.orders.length} pedidos.`);
       }
     } catch (error) {
-      if (!quiet) showMessage("error", DATA_MODE === "bd"
-        ? `No pude leer la sincronización local. Abre Resguardo de Pedidos, pulsa “Sincronizar BD” y vuelve a intentar. (${error.message})`
+      if (!quiet || DATA_MODE === "bd") showMessage("error", DATA_MODE === "bd"
+        ? `No pude leer la base local. Abre el Dashboard con Iniciar PRODU Dashboard.bat y comprueba que la base esté en Resguardo_Pedidos_Local. (${error.message})`
         : `${error.message} Si estás sin conexión, vuelve a intentarlo cuando recuperes Internet.`);
     } finally {
       setAssistantThinking(false);
@@ -1157,11 +1163,11 @@ async function loadData({ quiet = false } = {}) {
 function startDataRefresh() {
   if (dataRefreshTimer) window.clearInterval(dataRefreshTimer);
   dataRefreshTimer = window.setInterval(() => {
-    if (!document.hidden && navigator.onLine) {
+    if (!document.hidden && (DATA_MODE === "bd" || navigator.onLine)) {
       loadData({ quiet: true });
       checkForAppUpdate();
     }
-  }, DATA_REFRESH_INTERVAL);
+  }, DATA_MODE === "bd" ? 10000 : DATA_REFRESH_INTERVAL);
 }
 
 function checkForAppUpdate() {
@@ -1184,12 +1190,12 @@ async function installApp() {
 
 function initialModule() {
   const fromUrl = new URLSearchParams(window.location.search).get("module");
-  if (MODULES[fromUrl]) return fromUrl;
+  if (["search", "charts", "reports"].includes(fromUrl)) return fromUrl;
   try {
     const stored = localStorage.getItem("produ-module");
-    if (MODULES[stored]) return stored;
+    if (["search", "charts", "reports"].includes(stored)) return stored;
   } catch (error) { /* Preferencia opcional. */ }
-  return "orders";
+  return "search";
 }
 
 $("#searchInput").addEventListener("input", (event) => { state.query = event.target.value; renderSearchModule(); });
@@ -1281,7 +1287,7 @@ document.addEventListener("visibilitychange", () => {
     if (tonyRecognitionRunning && tonyRecognition) tonyRecognition.abort();
   } else {
     queueTonyRecognition(250);
-    if (navigator.onLine) {
+    if (DATA_MODE === "bd" || navigator.onLine) {
       loadData({ quiet: true });
       checkForAppUpdate();
     }

@@ -1,15 +1,823 @@
 {
   "meta": {
     "schemaVersion": 4,
-    "generatedAt": "2026-12-17T22:26:09+00:00",
+    "generatedAt": "2026-12-22T21:30:07+00:00",
+    "sourceModifiedAt": "2026-12-22T20:29:39+00:00",
+    "lastRecordAt": "2026-12-22T20:29:39+00:00",
     "source": "SQLite · Resguardo de pedidos",
-    "sourceModifiedAt": "2026-12-17T22:26:09+00:00",
-    "lastRecordAt": "2026-12-17T18:09:02+00:00",
-    "totalOrders": 18,
     "databaseId": "resguardo-local",
-    "revision": "42"
+    "totalOrders": 41,
+    "revision": "68"
   },
   "orders": [
+    {
+      "id": "RP-51",
+      "ticket": "217386",
+      "reference_type": "Ticket",
+      "exit_number": "217386",
+      "client": "EDGAR BAUTISTA",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:29:39+00:00",
+      "recordAt": "2026-12-22T20:29:39+00:00",
+      "updated_at": "2026-12-22T20:29:39+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:29",
+      "materials": [
+        {
+          "code": "ARA06",
+          "description": "MELA-AGLO. BCO. FROSTY MATE 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 6
+        },
+        {
+          "code": "ARA10",
+          "description": "MELA-AGLO. CAIRO TX.  2/C 16MM 1.22 X 2.44 (ARAUCO )",
+          "quantity": 5
+        },
+        {
+          "code": "ARA42",
+          "description": "MELA-AGLO. PRECOMPUESTO CENIZA TX. 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 2
+        },
+        {
+          "code": "ARA137",
+          "description": "MELA-AGLO. WENGUE TX 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 4
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-50",
+      "ticket": "217211",
+      "reference_type": "Ticket",
+      "exit_number": "217211",
+      "client": "JOSE EDUARDO VAZQUEZ MORENO",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:28:14+00:00",
+      "recordAt": "2026-12-22T20:28:14+00:00",
+      "updated_at": "2026-12-22T20:28:14+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:28",
+      "materials": [
+        {
+          "code": "NAV22",
+          "description": "MELA-MDF PAROTA TX 2/C 15MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 16
+        },
+        {
+          "code": "TPY23",
+          "description": "PINO 15MM 1.22 X 2.44 (CC) NACIONAL RADIATA",
+          "quantity": 5
+        },
+        {
+          "code": "TPY32",
+          "description": "PINO 6MM 1.22 X 2.44 ASIATICO",
+          "quantity": 3
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-49",
+      "ticket": "318663",
+      "reference_type": "Ticket",
+      "exit_number": "318663",
+      "client": "CLAUDIA ABUNDIS QUINTO",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:21:55+00:00",
+      "recordAt": "2026-12-22T20:21:55+00:00",
+      "updated_at": "2026-12-22T20:21:55+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:21",
+      "materials": [
+        {
+          "code": "ARA06",
+          "description": "MELA-AGLO. BCO. FROSTY MATE 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 9
+        },
+        {
+          "code": "ARA133",
+          "description": "MELA-AGLO. NM GRIS OXFORD MATE 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 12
+        },
+        {
+          "code": "ARA34",
+          "description": "MELA-AGLO. NEGRO MATE 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 3
+        },
+        {
+          "code": "VST23",
+          "description": "MELA-MDP NOCCE MILANO TX. 2/C 15MM 1.83 X 2.50 (VESTO)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-48",
+      "ticket": "217286",
+      "reference_type": "Ticket",
+      "exit_number": "217286",
+      "client": "JOSE",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:20:15+00:00",
+      "recordAt": "2026-12-22T20:20:15+00:00",
+      "updated_at": "2026-12-22T20:20:15+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:20",
+      "materials": [
+        {
+          "code": "NAV10",
+          "description": "MELA-MDF LINOZA TX. 2/C  15MM  1.22 X 2.44 (NAVETTA)",
+          "quantity": 3
+        },
+        {
+          "code": "TPY35",
+          "description": "TRIPLAY  4.2MM 1.22 X 2.44 LUAN",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-47",
+      "ticket": "371213",
+      "reference_type": "Ticket",
+      "exit_number": "371213",
+      "client": "JONATHAN AYON",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:19:16+00:00",
+      "recordAt": "2026-12-22T20:19:16+00:00",
+      "updated_at": "2026-12-22T20:19:16+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:19",
+      "materials": [
+        {
+          "code": "ARA10",
+          "description": "MELA-AGLO. CAIRO TX.  2/C 16MM 1.22 X 2.44 (ARAUCO )",
+          "quantity": 1
+        },
+        {
+          "code": "NAV16",
+          "description": "MELA-MDF WENGUE TX. 2/C  15MM  1.22 X 2.44 (NAVETTA)",
+          "quantity": 3
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-46",
+      "ticket": "318670",
+      "reference_type": "Ticket",
+      "exit_number": "148411",
+      "client": "BARUC ISAI RAMIREZ SOLIS",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "B",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T20:16:42+00:00",
+      "recordAt": "2026-12-22T20:16:42+00:00",
+      "updated_at": "2026-12-22T20:16:42+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "14:16",
+      "materials": [
+        {
+          "code": "ARA67",
+          "description": "MELA-MDF BCO. FROSTY MATE 2/C 12MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 7
+        },
+        {
+          "code": "ARA68",
+          "description": "MELA-MDF BCO. FROSTY MATE 2/C 15MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 6
+        },
+        {
+          "code": "MDF39",
+          "description": "MDF BCO 1/C 3MM 1.22 X 2.44",
+          "quantity": 9
+        },
+        {
+          "code": "VST20",
+          "description": "MELA-MDP MOSCATO TX. 2/C 15MM 1.83 X 2.50 (VESTO)",
+          "quantity": 14
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-45",
+      "ticket": "371381",
+      "reference_type": "Ticket",
+      "exit_number": "148882",
+      "client": "FELIX",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:50:25+00:00",
+      "recordAt": "2026-12-22T17:50:25+00:00",
+      "updated_at": "2026-12-22T17:50:25+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:50",
+      "materials": [
+        {
+          "code": "ASIG15",
+          "description": "MELA-MDF NEGRO TX. 2/C 15MM 1.22 X 2.44 (ASIGMA)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-44",
+      "ticket": "318714",
+      "reference_type": "Ticket",
+      "exit_number": "148571",
+      "client": "OMAR KARIN GARCIA GRACIAN",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:46:37+00:00",
+      "recordAt": "2026-12-22T17:46:37+00:00",
+      "updated_at": "2026-12-22T17:46:37+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:46",
+      "materials": [
+        {
+          "code": "VST11",
+          "description": "MELA-MDP CENDRA  TX. 2/C 15MM  1.83 X 2.50 (VESTO)",
+          "quantity": 9
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-43",
+      "ticket": "217440",
+      "reference_type": "Ticket",
+      "exit_number": "148808",
+      "client": "ELOY RICARDO CASTRO",
+      "operator": "MIGUEL",
+      "cutter": "MIGUEL",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:43:30+00:00",
+      "recordAt": "2026-12-22T17:43:30+00:00",
+      "updated_at": "2026-12-22T17:43:30+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:43",
+      "materials": [
+        {
+          "code": "ASIG25",
+          "description": "MELA-MDF S. MATTE BLANCO 2/C 15MM 1.22 X 2.44 (ASIGMA)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-42",
+      "ticket": "371336",
+      "reference_type": "Ticket",
+      "exit_number": "148789",
+      "client": "MARIO OROPEZA",
+      "operator": "MIGUEL",
+      "cutter": "MIGUEL",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:42:44+00:00",
+      "recordAt": "2026-12-22T17:42:44+00:00",
+      "updated_at": "2026-12-22T17:42:44+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:42",
+      "materials": [
+        {
+          "code": "ARA47",
+          "description": "MELA-AGLO. ROBLE MERIDA TX. 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 1
+        },
+        {
+          "code": "ARA68",
+          "description": "MELA-MDF BCO. FROSTY MATE 2/C 15MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-41",
+      "ticket": "318708",
+      "reference_type": "Ticket",
+      "exit_number": "148576",
+      "client": "OMAR KARIN GARCIA GRACIAN",
+      "operator": "CLAUDIO",
+      "cutter": "CLAUDIO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:37:54+00:00",
+      "recordAt": "2026-12-22T17:37:54+00:00",
+      "updated_at": "2026-12-22T17:37:54+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:37",
+      "materials": [
+        {
+          "code": "ARA06",
+          "description": "MELA-AGLO. BCO. FROSTY MATE 2/C 16MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 14
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-40",
+      "ticket": "371352",
+      "reference_type": "Ticket",
+      "exit_number": "148856",
+      "client": "OSCAR GAYTAN",
+      "operator": "CLAUDIO",
+      "cutter": "CLAUDIO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-22T17:36:28+00:00",
+      "recordAt": "2026-12-22T17:36:28+00:00",
+      "updated_at": "2026-12-22T17:36:28+00:00",
+      "delivered_at": null,
+      "date": "22/12/2026",
+      "time": "11:36",
+      "materials": [
+        {
+          "code": "ASIG40",
+          "description": "MELA-MDF ANDINO TX 2/C 15MM 1.22 X 2.44 (ASIGMA)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-39",
+      "ticket": "371103",
+      "reference_type": "Ticket",
+      "exit_number": "148271",
+      "client": "ADRIAN HEREDIA",
+      "operator": "CLAUDIO",
+      "cutter": "CLAUDIO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:46:07+00:00",
+      "recordAt": "2026-12-19T17:46:07+00:00",
+      "updated_at": "2026-12-19T17:46:07+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:46",
+      "materials": [
+        {
+          "code": "ASIG32",
+          "description": "MELA-MDF S. MATTE NEGRO 2/C 15MM 1.22 X 2.44 (ASIGMA)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-38",
+      "ticket": "217079",
+      "reference_type": "Ticket",
+      "exit_number": "148188",
+      "client": "CARLOS BARRIENTOS",
+      "operator": "CLAUDIO",
+      "cutter": "CLAUDIO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:45:00+00:00",
+      "recordAt": "2026-12-19T17:45:00+00:00",
+      "updated_at": "2026-12-19T17:45:00+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:45",
+      "materials": [
+        {
+          "code": "NAV21",
+          "description": "MELA-MDF CEDRO TX 2/C 15MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 2
+        },
+        {
+          "code": "NAV23",
+          "description": "MELA-MDF NEGRO 2/C 15MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-37",
+      "ticket": "216887",
+      "reference_type": "Ticket",
+      "exit_number": "147898",
+      "client": "ALEJANDRO CORNEJO",
+      "operator": "CLAUDIO",
+      "cutter": "CLAUDIO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:43:28+00:00",
+      "recordAt": "2026-12-19T17:43:28+00:00",
+      "updated_at": "2026-12-19T17:43:28+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:43",
+      "materials": [
+        {
+          "code": "NAV03",
+          "description": "MELA MDF NOGAL ALBURA TX. 2/C  15MM  1.22 X 2.44 (NAVETTA)",
+          "quantity": 5
+        },
+        {
+          "code": "NAV33",
+          "description": "PANEL ALTO BRILLO BLANCO 18MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-36",
+      "ticket": "318252",
+      "reference_type": "Ticket",
+      "exit_number": "147419",
+      "client": "DISTRUIBIDORA ESCAPARATE",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:34:52+00:00",
+      "recordAt": "2026-12-19T17:34:52+00:00",
+      "updated_at": "2026-12-19T17:34:52+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:34",
+      "materials": [
+        {
+          "code": "ARA151",
+          "description": "MELA-AGLO.NM FROSTY MATE 2/C 19MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 19
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-35",
+      "ticket": "217270",
+      "reference_type": "Ticket",
+      "exit_number": "148466",
+      "client": "LEONARDO VARAS",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:33:28+00:00",
+      "recordAt": "2026-12-19T17:33:28+00:00",
+      "updated_at": "2026-12-19T17:33:28+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:33",
+      "materials": [
+        {
+          "code": "COM04",
+          "description": "PANEL ALTO BRILLO SLATE  2/C 18MM 1.22X2.44 (MERINO)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-34",
+      "ticket": "370971",
+      "reference_type": "Ticket",
+      "exit_number": "147902",
+      "client": "GARNICA MARTINEZ SALVADOR",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:32:48+00:00",
+      "recordAt": "2026-12-19T17:32:48+00:00",
+      "updated_at": "2026-12-19T17:32:48+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:32",
+      "materials": [
+        {
+          "code": "CNTB01",
+          "description": "PANEL ALTO BRILLO AGUAMARINA 18MM 1.22 X 2.85 (CANTAB)",
+          "quantity": 1
+        },
+        {
+          "code": "NAV05",
+          "description": "MELA-MDF BLANCO FROSTY  2/C  15MM  1.22 X 2.44 (NAVETTA)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-33",
+      "ticket": "371012",
+      "reference_type": "Ticket",
+      "exit_number": "148012",
+      "client": "RAFAEL LOPEZ",
+      "operator": "MIGUEL",
+      "cutter": "MIGUEL",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:29:27+00:00",
+      "recordAt": "2026-12-19T17:29:27+00:00",
+      "updated_at": "2026-12-19T17:29:27+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:29",
+      "materials": [
+        {
+          "code": "ARA142",
+          "description": "MELA-MDF NM ROMERO 2/C 15MM 1.22 X 2.44 (ARAUCO)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-32",
+      "ticket": "216998",
+      "reference_type": "Ticket",
+      "exit_number": "148048",
+      "client": "SIN NOMBRE",
+      "operator": "MIGUEL",
+      "cutter": "MIGUEL",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:28:32+00:00",
+      "recordAt": "2026-12-19T17:28:32+00:00",
+      "updated_at": "2026-12-19T17:28:32+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:28",
+      "materials": [
+        {
+          "code": "NAV30",
+          "description": "MELA-MDF AVELLANA TX 2/C 15MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-31",
+      "ticket": "217096",
+      "reference_type": "Ticket",
+      "exit_number": "148225",
+      "client": "LISANDRO LOPEZ",
+      "operator": "MIGUEL",
+      "cutter": "MIGUEL",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-19T17:25:42+00:00",
+      "recordAt": "2026-12-19T17:25:42+00:00",
+      "updated_at": "2026-12-19T17:25:42+00:00",
+      "delivered_at": null,
+      "date": "19/12/2026",
+      "time": "11:25",
+      "materials": [
+        {
+          "code": "VST29",
+          "description": "MELA-MDP ROBLE DAKAR TX. 2/C 15MM  1.83 X 2.50 (VESTO)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-30",
+      "ticket": "318215",
+      "reference_type": "Ticket",
+      "exit_number": "147315",
+      "client": "ALEJANDRO CORNEJO ADAMIT ARQUITECTOS",
+      "operator": "PENDIENTE",
+      "cutter": "PENDIENTE",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "ENVÍO",
+      "delivery_method": "ENVÍO",
+      "delivery": "Pendiente",
+      "package_type": "A",
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-18T17:25:36+00:00",
+      "recordAt": "2026-12-18T17:25:36+00:00",
+      "updated_at": "2026-12-18T17:25:36+00:00",
+      "delivered_at": null,
+      "date": "18/12/2026",
+      "time": "11:25",
+      "materials": [
+        {
+          "code": "NAV26",
+          "description": "MELA-MDF MARFIL TX 2C 15 MM 1.22 X 2.44 (NAVETTA)",
+          "quantity": 77
+        },
+        {
+          "code": "MC26",
+          "description": "MELA-MDF BLANCO ICE  2/C 4.6MM 1.22 X 2.44 (MCCORRY)",
+          "quantity": 10
+        },
+        {
+          "code": "TKS11",
+          "description": "LAMBRIN INTERIOR RIO 24MM 16 X 2.90 C/14PZ (TK-ST)",
+          "quantity": 2
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
+    {
+      "id": "RP-29",
+      "ticket": "371007",
+      "reference_type": "Ticket",
+      "exit_number": "148184",
+      "client": "GIOVANNI OTTONIEL HERNANDEZ",
+      "operator": "ROBERTO",
+      "cutter": "ROBERTO",
+      "status": "En proceso",
+      "production": "En proceso",
+      "movement": "CR",
+      "delivery_method": "CLIENTE RECOGE",
+      "delivery": "Pendiente",
+      "package_type": null,
+      "placement": null,
+      "notes": "",
+      "created_at": "2026-12-18T17:18:51+00:00",
+      "recordAt": "2026-12-18T17:18:51+00:00",
+      "updated_at": "2026-12-18T17:18:51+00:00",
+      "delivered_at": null,
+      "date": "18/12/2026",
+      "time": "11:18",
+      "materials": [
+        {
+          "code": "CNTB30",
+          "description": "PANEL ALTO BRILLO MARFIL 18MM 1.22 X 2.85 (CANTAB)",
+          "quantity": 1
+        }
+      ],
+      "source": "Resguardo de pedidos"
+    },
     {
       "id": "RP-28",
       "ticket": "370643",
@@ -558,17 +1366,17 @@
       "client": "EDUARDO  SANCHEZ",
       "operator": "CLAUDIO",
       "cutter": "CLAUDIO",
-      "status": "En proceso",
-      "production": "En proceso",
+      "status": "Terminado",
+      "production": "Terminado",
       "movement": "CR",
       "delivery_method": "CLIENTE RECOGE",
       "delivery": "Pendiente",
       "package_type": null,
-      "placement": null,
+      "placement": "TARIMA",
       "notes": "",
       "created_at": "2026-12-17T17:20:51+00:00",
       "recordAt": "2026-12-17T17:20:51+00:00",
-      "updated_at": "2026-12-17T17:20:51+00:00",
+      "updated_at": "2026-12-18T17:57:17+00:00",
       "delivered_at": null,
       "date": "17/12/2026",
       "time": "11:20",
@@ -589,17 +1397,17 @@
       "client": "MARCOS HERNANDEZ",
       "operator": "CLAUDIO",
       "cutter": "CLAUDIO",
-      "status": "En proceso",
-      "production": "En proceso",
+      "status": "Terminado",
+      "production": "Terminado",
       "movement": "CR",
       "delivery_method": "CLIENTE RECOGE",
       "delivery": "Pendiente",
       "package_type": null,
-      "placement": null,
+      "placement": "PISO",
       "notes": "",
       "created_at": "2026-12-17T17:19:43+00:00",
       "recordAt": "2026-12-17T17:19:43+00:00",
-      "updated_at": "2026-12-17T17:19:43+00:00",
+      "updated_at": "2026-12-18T17:55:25+00:00",
       "delivered_at": null,
       "date": "17/12/2026",
       "time": "11:19",
@@ -620,17 +1428,17 @@
       "client": "EDUARDO DAVALOS REGALADO",
       "operator": "CLAUDIO",
       "cutter": "CLAUDIO",
-      "status": "En proceso",
-      "production": "En proceso",
+      "status": "Terminado",
+      "production": "Terminado",
       "movement": "CR",
       "delivery_method": "CLIENTE RECOGE",
       "delivery": "Pendiente",
       "package_type": null,
-      "placement": null,
+      "placement": "PISO",
       "notes": "",
       "created_at": "2026-12-17T17:18:43+00:00",
       "recordAt": "2026-12-17T17:18:43+00:00",
-      "updated_at": "2026-12-17T17:18:43+00:00",
+      "updated_at": "2026-12-18T17:56:56+00:00",
       "delivered_at": null,
       "date": "17/12/2026",
       "time": "11:18",

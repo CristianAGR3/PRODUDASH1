@@ -2359,3 +2359,31 @@ body.search-only .module-nav {
 body.search-only #module-search {
   display: block;
 }
+
+/* Producción y reportes */
+.report-panel { margin-bottom: 16px; }
+.report-legend, .report-controls, .report-summary, .report-delivery { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.report-legend span, .report-pie-legend div { display: flex; align-items: center; gap: 8px; }
+.report-legend i, .report-pie-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.report-pending { background: #b78336; }
+.report-finished, .report-pickup { background: #3f7f63; }
+.report-delivered, .report-shipping { background: #3478c8; }
+.report-other { background: #a7a4ae; }
+.production-bars { display: grid; gap: 18px; margin-top: 20px; }
+.production-row { display: grid; gap: 7px; }
+.production-label { display: flex; justify-content: space-between; gap: 10px; }
+.production-row small, .production-label span { color: var(--muted); }
+.production-track { display: flex; height: 25px; overflow: hidden; background: rgba(128,128,128,.16); border-radius: 7px; }
+.production-track i { display: block; height: 100%; }
+.report-controls { margin: 16px 0; align-items: end; }
+.report-controls label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+.report-controls select, .report-controls input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.report-summary { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 12px; }
+.report-summary div { padding: 12px; border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 5px; }
+.report-summary span, .report-pie-legend span { color: var(--muted); font-size: 13px; }
+.report-summary strong { font-size: 24px; }
+.report-delivery { gap: 24px; margin-top: 16px; }
+.report-pie { width: 150px; aspect-ratio: 1; border-radius: 50%; }
+.report-pie-legend { display: grid; gap: 12px; }
+.report-pie-legend span { margin-left: auto; }
+@media (max-width: 620px) { .report-summary { grid-template-columns: repeat(2,minmax(0,1fr)); } }
